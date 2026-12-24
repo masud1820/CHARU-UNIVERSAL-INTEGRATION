@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <title>Privacy Policy | CHARU Universal Integration</title>
+  <style>
+    :root{color-scheme:light dark;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+    body{margin:0;background:#f5f7fb;color:#182230;line-height:1.65}
+    main{max-width:850px;margin:36px auto;padding:32px;background:#fff;border:1px solid #e3e8ef;border-radius:18px}
+    h1,h2{line-height:1.25;color:#14243a}h1{font-size:2rem}h2{margin-top:28px;font-size:1.2rem}
+    .meta{color:#536273;font-size:.95rem}.notice{padding:14px 16px;background:#eef5ff;border-left:4px solid #3975c6;border-radius:8px}
+    a{color:#145db5}footer{margin-top:36px;padding-top:18px;border-top:1px solid #e3e8ef;color:#536273;font-size:.9rem}
+    @media(max-width:600px){main{margin:0;padding:22px 18px;border-radius:0;border:0}h1{font-size:1.65rem}}
+  </style>
+</head>
+<body>
+<main>
+  <h1>Privacy Policy</h1>
+  <p class="meta"><strong>CHARU Universal Integration</strong><br>Effective date: 25 December 2026 · Last updated: 25 December 2026</p>
+
+  <p>This Privacy Policy explains how CHARU Universal Integration ("CHARU", "we", "us") handles information when connecting services to the WhatsApp Business Platform. This page describes the currently deployed integration gateway, not features that may be developed in the future.</p>
+
+  <div class="notice"><strong>Current implementation:</strong> The gateway currently verifies Meta webhook signatures, acknowledges supported WhatsApp Business Account webhook events, and records limited technical delivery metadata. It does not currently provide message inbox, automated replies, customer profiling, or durable message storage.</div>
+
+  <h2>1. Information received</h2>
+  <p>When Meta sends a webhook, the service may temporarily receive the webhook request payload. Depending on the event, that payload can contain WhatsApp account identifiers, phone-number identifiers, sender or recipient identifiers, message content, message timestamps, delivery status, and related metadata. The exact fields depend on the event sent by Meta.</p>
+
+  <h2>2. How information is used</h2>
+  <p>The current service uses incoming webhook data only to validate the request signature, confirm that the event belongs to a WhatsApp Business Account, and acknowledge receipt to Meta. The application logs a limited event record containing the event name, entry count, and receipt time. It is designed not to log message bodies, personal phone numbers, or access tokens.</p>
+
+  <h2>3. Storage and retention</h2>
+  <p>The current webhook handler processes request data in memory and does not intentionally save message content or customer contact details to a database or file. Limited technical logs may be retained by the hosting provider under its own operational log-retention practices. We do not claim that data is retained for a fixed period where the hosting provider controls that period.</p>
+
+  <h2>4. Sharing and service providers</h2>
+  <p>Meta Platforms provides the WhatsApp Business Platform and delivers webhook events to the configured endpoint. The service is hosted by Render. These providers may process information as necessary to provide their respective services and under their own privacy terms. The current integration does not sell personal information or share it with data brokers.</p>
+
+  <h2>5. Security</h2>
+  <p>The webhook endpoint validates Meta's X-Hub-Signature-256 HMAC-SHA256 signature before accepting POST events, uses constant-time signature comparison, limits request-body size, and avoids logging message content and credentials. No internet-connected service can guarantee absolute security.</p>
+
+  <h2>6. Your choices and data requests</h2>
+  <p>If you have questions or wish to request access to, correction of, or deletion of information associated with this integration, contact the developer using the contact details displayed on the CHARU Universal Integration app listing in Meta for Developers. Please do not send passwords, verification codes, access tokens, or other secrets in a request. Because the current gateway does not intentionally persist message content or customer contact details, some requested data may not be held by this service.</p>
+
+  <h2>7. Children</h2>
+  <p>This integration is a business communications integration and is not designed to collect personal information directly from children.</p>
+
+  <h2>8. International processing</h2>
+  <p>Meta and Render may process information in countries where they or their service providers operate. Applicable safeguards depend on the providers' terms and configurations.</p>
+
+  <h2>9. Changes to this policy</h2>
+  <p>We may update this policy when the integration's functionality or data practices change. The effective date above will be revised when an update is published. If future versions add message storage, automated processing, analytics, or additional integrations, this policy must be updated before those features are enabled.</p>
+
+  <h2>10. Contact</h2>
+  <p>For privacy questions and data requests, use the developer contact details shown on the CHARU Universal Integration app listing in Meta for Developers.</p>
+
+  <footer>© 2026 CHARU Universal Integration. This policy applies to the currently deployed integration gateway.</footer>
+</main>
+</body>
+</html>
