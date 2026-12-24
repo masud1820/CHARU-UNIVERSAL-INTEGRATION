@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import express from "express";
+import { pathToFileURL } from "node:url";
 
 const app = express();
 const port = Number(process.env.PORT || 3000);
@@ -66,8 +67,10 @@ app.post("/webhooks/whatsapp", (req, res) => {
 
 app.use((_req, res) => res.status(404).json({ error: "Not found" }));
 
-app.listen(port, "0.0.0.0", () => {
-  console.info(`CHARU Universal Integration listening on ${port}`);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  app.listen(port, "0.0.0.0", () => {
+    console.info(`CHARU Universal Integration listening on ${port}`);
+  });
+}
 
 export { app, validMetaSignature };
