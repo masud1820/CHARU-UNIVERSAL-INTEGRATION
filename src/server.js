@@ -8,6 +8,9 @@ const appSecret = process.env.META_APP_SECRET;
 
 app.disable("x-powered-by");
 
+// Serve the public privacy policy at /privacy-policy.
+app.use(express.static("public", { index: "index.html", extensions: ["html"] }));
+
 // Keep the raw body for Meta's X-Hub-Signature-256 verification.
 app.use(express.json({
   limit: "1mb",
